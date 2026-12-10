@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Ximenita 🖤</title>
+    <!-- Fuente estilo pixel de videojuego -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <!-- Fuente bonita para los nombres -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #25252a; /* Un rosa más claro y suave */
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- NUEVO: PANTALLA INTRODUCCIÓN (Feliz cumpleaños) --- */
+        #intro-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #29292e; /* Rosa bonito */
+            z-index: 9999; /* Por encima de todo */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+        
+        .intro-heart-text {
+            font-family: 'Pacifico', cursive; /* Fuente bonita y llamativa */
+            font-size: 5rem; /* Mucho más grande */
+            color: #bcbcc8;
+            text-shadow: 4px 4px 0 #fff, 0 0 25px rgba(180, 180, 200, 0.6); /* Borde blanco y resplandor */
+            text-align: center;
+            animation: heartBeat 1.5s infinite;
+        }
+        
+        .intro-hint {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #c4c4ce;
+            opacity: 0.8;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); } /* Se hace grande */
+            100% { transform: scale(1); } /* Vuelve a chiquito */
+        }
+
+        /* --- PANTALLA DE INICIO --- */
+        #start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            color: #e4e4ec;
+        }
+
+        #start-screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .start-btn {
+            padding: 20px 40px;
+            background-color: #bcbcc8;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(180, 180, 200, 0.4);
+            font-weight: bold;
+        }
+        .start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(180, 180, 200, 0.6);
+        }
+
+        /* Botón de instrucciones */
+        .tutorial-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: white;
+            color: #e4e4ec;
+            border: 2px solid #bcbcc8;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .tutorial-btn:hover {
+            background-color: #bcbcc8;
+            color: white;
+        }
+
+        /* Ventana de instrucciones (Modal) */
+        #tutorial-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); /* Fondo oscuro transparente */
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 80%;
+            width: 350px;
+            text-align: center;
+            border: 3px solid #bcbcc8;
+            box-shadow: 0 0 20px rgba(180, 180, 200, 0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #e4e4ec;
+            background: none;
+            border: none;
+            font-weight: bold;
+            z-index: 110; /* Para que esté sobre todo */
+        }
+        
+        .mute-btn {
+            position: absolute;
+            top: 10px;
+            right: 60px; /* A la izquierda del botón cerrar */
+            font-size: 24px;
+            cursor: pointer;
+            color: #e4e4ec;
+            background: none;
+            border: none;
+            z-index: 110;
+        }
+        
+        .controls-hint {
+            position: absolute;
+            top: 15px;
+            right: 100px;
+            font-size: 12px;
+            color: #e4e4ec;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 5px 10px;
+            border-radius: 15px;
+            z-index: 110;
+            white-space: nowrap;
+        }
+
+        /* --- CONTADOR (3, 2, 1...) --- */
+        #countdown-overlay {
+            display: none;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 8rem;
+            color: #bcbcc8;
+            font-weight: bold;
+            font-family: 'Press Start 2P', cursive; /* Fuente pixelada */
+            text-shadow: 4px 4px 0 #fff, 0 0 20px rgba(180, 180, 200, 0.8);
+            z-index: 600;
+            pointer-events: none;
+            animation: popNumber 0.8s ease-out;
+        }
+        @keyframes popNumber {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* --- MINIJUEGO --- */
+        #game-container {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #25252a;
+            z-index: 100;
+            overflow: hidden;
+            cursor: none; /* Oculta el cursor para ver mejor la canasta */
+        }
+        #basket {
+            position: absolute;
+            bottom: 20px;
+            width: 80px; /* Tamaño ajustado para la imagen del gatito */
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+        #basket img {
+            width: 100%;
+            display: block;
+        }
+
+        #damage-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 0, 0, 0.4); /* Rojo semitransparente */
+            border-radius: 25px; /* Para que se ajuste a la forma del gatito */
+            opacity: 0;
+            transition: opacity 0.1s ease-out;
+            pointer-events: none;
+        }
+        
+        /* Corazones del juego */
+        .game-heart {
+            position: absolute;
+            font-size: 30px;
+            color: #d50000;
+            user-select: none; /* Para que no se pueda seleccionar el texto del corazón */
+            top: -50px;
+        }
+
+        /* Llaves del juego */
+        .game-key {
+            position: absolute;
+            font-size: 30px;
+            user-select: none;
+            top: -50px;
+        }
+
+        /* Ítems malos (-1, -2, -3) */
+        .bad-item {
+            position: absolute;
+            width: 50px; /* Un poco más grandes */
+            user-select: none;
+            top: -50px;
+        }
+
+        /* Mensajes que salen al atrapar */
+        .floating-msg {
+            position: absolute;
+            color: #e4e4ec;
+            font-weight: bold;
+            font-size: 1.2rem;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+            white-space: nowrap;
+        }
+        
+        @keyframes floatUp {
+            to { transform: translateY(-50px); opacity: 0; }
+        }
+
+        /* --- NUEVO: BARRA DE PROGRESO --- */
+        .progress-container {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            display: flex;
+            align-items: center;
+        }
+        .progress-bar-wrapper {
+            width: 300px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #bcbcc8;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #777784, #bcbcc8);
+            transition: width 0.3s ease;
+        }
+        .key-text {
+            margin-left: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #e4e4ec;
+            white-space: nowrap;
+        }
+
+        /* --- NUEVO: EFECTO DE PARTÍCULAS (EXPLOSIÓN) --- */
+        .particle {
+            position: absolute;
+            width: 6px; height: 6px;
+            background-color: #bcbcc8;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fadeParticle 0.8s forwards;
+        }
+        @keyframes fadeParticle {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* --- PANTALLA FINAL (ESTILO VIDEOJUEGO) --- */
+        #final-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: black;
+            z-index: 500;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            font-family: 'Press Start 2P', cursive; /* Fuente pixelada */
+        }
+        .pixel-text {
+            font-size: 1.5rem; /* Letras medio grandes */
+            margin: 20px;
+            line-height: 1.8;
+            text-align: center;
+            color: #bcbcc8; /* Color rosado neón para resaltar en negro */
+            text-shadow: 2px 2px #e4e4ec;
+            min-height: 1.5em; /* Reserva espacio para que no salte */
+        }
+        #eating-cat {
+            display: none;
+            position: fixed;
+            width: 160px; /* Más grande para que se vea bien masticando */
+            z-index: 600;
+            pointer-events: none;
+        }
+        
+        /* --- PAUSA --- */
+        #pause-overlay {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+            text-shadow: 4px 4px #e4e4ec;
+            z-index: 400;
+            font-family: 'Press Start 2P', cursive;
+            pointer-events: none;
+        }
+        
+        /* --- LLAVE QUE SUELTA EL GATITO --- */
+        #final-key-item {
+            position: absolute;
+            font-size: 0px; /* Empieza invisible/pequeña */
+            z-index: 550;
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Efecto rebote suave */
+            filter: drop-shadow(0 5px 15px rgba(180, 180, 200, 0.4));
+            cursor: pointer; /* Para indicar que se puede tocar */
+        }
+
+        /* --- PUERTA MÁGICA --- */
+        #magic-door {
+            position: absolute;
+            top: 50%; left: 53%;
+            transform: translate(-50%, -50%) scale(0.8);
+            width: 220px; /* Tamaño controlado */
+            opacity: 0; /* Invisible al inicio */
+            transition: opacity 2s ease-in, transform 2s ease-out;
+            z-index: 450;
+        }
+
+        /* --- MUNDO FINAL (AZUL) --- */
+        #blue-world {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: url('Archivos Amor/azul.png');
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 3s ease-in; /* Aparece suavemente */
+            z-index: 1000; /* Encima de todo */
+            pointer-events: none; 
+        }
+
+        /* --- CARTA FINAL (Integrada) --- */
+        #final-letter-container {
+            display: none; /* Oculto al inicio */
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1100;
+            text-align: center;
+        }
+        #final-envelope {
+            font-size: 150px;
+            cursor: pointer;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        #final-paper {
+            display: none; /* Oculto hasta abrir */
+            background-color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            border: 4px solid #777784; /* Borde azul claro */
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.8);
+            width: 80%;
+            max-width: 600px; 
+            max-height: 70vh; /* Altura máxima para permitir scroll */
+            overflow-y: auto; /* Scroll si el texto es muy largo */
+            text-align: left; /* Alineado a la izquierda como una carta */
+            animation: openLetter 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            white-space: pre-wrap; /* Respeta los saltos de línea del texto */
+            font-family: 'Arial', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+        @keyframes openLetter {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        /* Título dentro de la carta */
+        .letter-title {
+            font-family: 'Pacifico', cursive;
+            color: #e4e4ec;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Botón para saltar animación */
+        #skip-letter-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+            background-color: #777784; /* Botón azul claro */
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        #skip-letter-btn:hover {
+            opacity: 1;
+        }
+        
+        /* Botón para volver al inicio */
+        #restart-btn {
+            display: none; /* Oculto al inicio */
+            position: fixed;
+            top: 20px; /* Lo movemos arriba */
+            right: 20px; /* A la derecha */
+            background-color: #bcbcc8;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            z-index: 1200;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #restart-btn:hover {
+            transform: scale(1.1);
+            background-color: #e4e4ec;
+        }
+        @keyframes popIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Botón de Silenciar en la Carta Final */
+        #final-mute-btn {
+            display: none; /* Oculto al inicio */
+            position: fixed;
+            top: 20px;
+            right: 260px; /* A la izquierda del botón de volver */
+            background-color: white;
+            color: #bcbcc8;
+            border: 2px solid #bcbcc8;
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 1200;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: bold;
+        }
+        #final-mute-btn:hover {
+            transform: scale(1.1);
+            background-color: #25252a;
+        }
+
+        /* --- CREEPER PEEK --- */
+        #creeper-peek {
+            position: fixed;
+            width: 150px; 
+            height: auto;
+            z-index: 2000; /* Encima de todo */
+            pointer-events: auto; /* Habilitar clicks */
+            cursor: pointer;
+            display: none;
+        }
+
+        /* --- EMOJI MAREADO --- */
+        .dizzy-emoji {
+            position: fixed;
+            font-size: 5rem;
+            z-index: 2005;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: dizzyAnim 1s ease-out forwards;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        @keyframes dizzyAnim {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        /* --- CORAZONES DE FONDO (FINAL) --- */
+        .background-heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 2rem;
+            z-index: 1050; /* Detrás de la carta (1100) pero sobre el fondo (1000) */
+            pointer-events: none;
+            opacity: 0.8;
+            animation: fallHeart linear forwards;
+        }
+        @keyframes fallHeart {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- NUEVO: ESTELA MÁGICA (IDEA BONITA) --- */
+        .magic-star {
+            position: absolute;
+            pointer-events: none;
+            background: radial-gradient(circle, #fff, transparent);
+            border-radius: 50%;
+            z-index: 9999;
+            animation: fadeStar 0.8s ease-out forwards;
+        }
+        @keyframes fadeStar {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+    
+        /* Tema oscuro de cumpleaños */
+        .intro-heart-text { font-size: clamp(2rem, 7vw, 5rem); text-shadow: 0 0 20px #777784; padding: 0 20px; }
+        #final-screen { background-color: #25252a; }
+        .modal-content, #final-paper { background: #34343b; color: #f1f1f5; }
+        .modal-content p { color: #e4e4ec !important; }
+        .tutorial-btn, #final-mute-btn { background: #393940; color: #f1f1f5; }
+        .start-btn, #restart-btn, #skip-letter-btn, .tutorial-btn:hover { background: #555560; color: white; }
+        .controls-hint { background: #393940; }
+        .game-heart, .background-heart { filter: drop-shadow(0 0 1px #bcbcc8); line-height: 1; }
+        .background-heart { opacity: 1; }
+        .pixel-text { text-shadow: 2px 2px #555560; }
+        .progress-bar-wrapper { background: #393940; }
+    </style>
+</head>
+<body>
+    <!-- 0. Nueva Pantalla de Introducción -->
+    <div id="intro-overlay" onclick="enterSite()">
+        <div class="intro-heart-text">Feliz cumpleaños 🖤</div>
+        <div class="intro-hint">(Toca la pantalla)</div>
+    </div>
+
+    <!-- 1. Pantalla de Inicio -->
+    <div id="start-screen">
+        <h1 style="font-family: 'Pacifico', cursive; font-size: 4rem; margin: 0; color: #e4e4ec;">Para mi Ximenita 🖤</h1>
+        <h2 style="font-size: 1.5rem; margin-top: 10px; margin-bottom: 20px;">¡Que tengas un día increíble! 🖤</h2>
+        <p style="font-size: 1.2rem; margin-top: -10px; margin-bottom: 30px; font-weight: bold;">09/12/2026 </p>
+        <!-- Este botón iniciará el juego -->
+        <button class="start-btn" onclick="playClickSound(); startGame()">Pulsa para empezar </button>
+        <button class="tutorial-btn" onclick="playClickSound(); toggleTutorial()">Cómo jugar❓</button>
+        <!-- Botón estilo "prueba" (Rojo/Anaranjado plano) -->
+        <button onclick="playClickSound(); debugJumpToFinal()" style="margin-top: 15px; background: red; color: white; border: none; padding: 10px 20px; cursor: pointer; font-size: 1rem;">SALTAR AL FINAL</button>
+    </div>
+
+    <!-- 2. Contenedor del Juego (Oculto) -->
+    <div id="game-container">
+        <div class="progress-container" id="progress-container">
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="key-text" id="key-text"></div>
+        </div>
+        <div id="basket">
+            <img src="Archivos Amor/gatito.png" id="basket-img" alt="Gatito">
+            <div id="damage-overlay"></div>
+        </div>
+        <button class="close-btn" onclick="stopGame()" style="color: #e4e4ec;">&times;</button>
+        <button class="mute-btn" onclick="toggleMute()" id="mute-icon">🔊</button>
+        <div class="controls-hint">M: Silenciar | Espacio: Pausa</div>
+        <div id="countdown-overlay"></div>
+        <div id="pause-overlay">PAUSA ⏸️</div>
+    </div>
+
+    <!-- 3. Pantalla Final (Nuevo Estilo Videojuego) -->
+    <div id="final-screen">
+        <div id="line1" class="pixel-text"></div>
+        <div id="line2" class="pixel-text"></div>
+        <img src="Archivos Amor/comiendo2.png" id="eating-cat" alt="Gatito Comiendo">
+        <img src="Archivos Amor/cerrada.png" id="magic-door" alt="Puerta Mágica">
+    </div>
+
+    <!-- 4. Mundo Final (Imagen Azul) -->
+    <div id="blue-world"></div>
+
+    <!-- 5. Carta Final (Integrada) -->
+    <div id="final-letter-container">
+        <div id="final-envelope" onclick="openFinalLetter()">💌
+            <div style="color: white; font-family: 'Pacifico', cursive; font-size: 2rem; margin-top: -20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Para ti</div>
+        </div>
+        <div id="final-paper"></div>
+    </div>
+    
+    <!-- Creeper Image -->
+    <img id="creeper-peek" src="Archivos Amor/creeper.png" alt="creeper" onclick="makeCreeperDizzy()">
+    
+    <!-- Botón fuera del contenedor de la carta para que se quede fijo en la esquina -->
+    <button id="final-mute-btn" onclick="toggleFinalMute()">🔊</button>
+    <button id="restart-btn" onclick="returnToStart()">🏠 Volver al Inicio</button>
+
+    <!-- Modal de Instrucciones -->
+    <div id="tutorial-modal" onclick="toggleTutorial()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h3 style="color: #e4e4ec; margin-top: 0;">Cómo Jugar 🎮</h3>
+            <p style="color: #555; line-height: 1.6;">
+                🐱 Mueve al gatito con las <b>flechas</b> o con el <b>mouse</b>.<br><br>
+                🖤 Atrapa <b>Corazones</b> (+1)<br>
+                🗝️ Atrapa <b>Llaves</b> (+2)<br>
+                ⚠️ Esquiva los <b>Bloques</b> (Te quitan puntos)<br><br>
+                ⏸️ <b>Espacio</b> para Pausar<br>
+                🔇 <b>M</b> para Silenciar<br><br>
+                ¡Llena la barra al 150% para ganar 🖤!
+            </p>
+            <button class="tutorial-btn" onclick="playClickSound(); toggleTutorial()">¡Entendido!</button>
+        </div>
+    </div>
+
+    <!-- Sonido del gatito comiendo -->
+    <audio id="eating-sound" loop>
+        <source src="Archivos Amor/comiendo3.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Música de fondo -->
+    <audio id="bg-music" loop>
+        <source src="Archivos Amor/Gamemusic.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Sonido mientras se escribe el texto final -->
+    <audio id="typing-sound">
+        <source src="Archivos Amor/Llegaste corazon.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Sonido del gatito caminando -->
+    <audio id="walking-sound" loop>
+        <source src="Archivos Amor/caminando.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Sonido de la llave final -->
+    <audio id="key-drop-sound">
+        <source src="Archivos Amor/Llave.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Musica del mundo final -->
+    <audio id="final-music">
+        <source src="Archivos Amor/mimusica.m4a" type="audio/mp4">
+    </audio>
+
+    <!-- Segunda canción final (Dedicada) -->
+    <audio id="dedicada-music" loop>
+        <source src="Archivos Amor/dedicada.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Sonido de click -->
+    <audio id="click-sound">
+        <source src="Archivos Amor/click.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Música de Inicio (Michael) - Regresa gracias a la intro segura -->
+    <audio id="start-music" loop>
+        <source src="Archivos Amor/Michael.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // --- LOGICA DEL MINIJUEGO ---
+        // Al cargar, ocultamos el inicio real para mostrar primero el Feliz cumpleaños
+        window.onload = function() {
+            // Aseguramos que el overlay esté visible y el inicio oculto visualmente (aunque esté detrás)
+            const startScreen = document.getElementById('start-screen');
+            // No lo ocultamos con display:none para no romper su layout flex, 
+            // simplemente el overlay lo tapa porque tiene z-index 9999.
+
+            // Activar la estela mágica
+            document.addEventListener('mousemove', createMagicTrail);
+        };
+
+        let loveScore = 0; // Puntaje unificado (Corazones + Llaves)
+        let gameInterval;
+        let keyInterval;
+        let badItemInterval; // Intervalo para ítems malos
+        let isGameRunning = false;
+        let basketX = window.innerWidth / 2; // Posición inicial de la canasta
+        let keys = { ArrowLeft: false, ArrowRight: false }; // Estado de las teclas
+        let animationFrameId; // Para el bucle de movimiento
+        const winningScore = 150; // Meta de puntos aumentada
+        let catTimer; // Temporizador para la animación del gatito
+        let isPaused = false; // Estado de pausa
+        let backgroundHeartInterval; // Para controlar los corazones finales
+
+        // Lista de frases lindas
+        const frases = ["Te quiero 🖤", "Eres increíble ✨", "Ximenita 🖤", "Nunca dejes de sonreír", "Eres genial 🖤", "Feliz cumple 🎂", "Vales muchísimo", "Un abrazo 🖤", "Qué suerte conocerte"];
+
+        // --- NUEVO: GESTOR CENTRAL DE MÚSICA ---
+        function manageMusic(trackToPlay) {
+            const startMusic = document.getElementById('start-music');
+            const gameMusic = document.getElementById('bg-music');
+            const finalMusic = document.getElementById('final-music');
+            const dedicadaMusic = document.getElementById('dedicada-music');
+
+            // Función para pausar una pista de forma segura
+            const pauseTrack = (track) => {
+                if (track && !track.paused) {
+                    track.pause();
+                    track.currentTime = 0;
+                }
+            };
+
+            // Pausar todas las pistas principales primero para evitar solapamientos
+            pauseTrack(startMusic);
+            pauseTrack(gameMusic);
+            pauseTrack(finalMusic);
+            pauseTrack(dedicadaMusic);
+
+            // Reproducir la pista solicitada
+            switch(trackToPlay) {
+                case 'start':
+                    if (startMusic) { startMusic.volume = 1.0; startMusic.play().catch(e => console.log(e)); }
+                    break;
+                case 'game':
+                    if (gameMusic) { gameMusic.volume = 0.5; gameMusic.play().catch(e => console.log("Audio:", e)); }
+                    break;
+                case 'final':
+                    if (finalMusic && dedicadaMusic) { 
+                        finalMusic.volume = 1.0; 
+                        dedicadaMusic.volume = 1.0;
+                        
+                        // Cuando termine la primera, arranca la dedicada
+                        finalMusic.onended = function() {
+                            dedicadaMusic.muted = finalMusic.muted; // Mantener silencio si se activó
+                            dedicadaMusic.play().catch(e => console.log(e));
+                        };
+                        
+                        finalMusic.play().catch(e => console.log(e)); 
+                    }
+                    break;
+                case 'none':
+                    // Silencio total, ya están todas pausadas.
+                    break;
+            }
+        }
+
+        // --- FUNCIÓN PARA ENTRAR AL SITIO (Intro -> Inicio) ---
+        function enterSite() {
+            // 1. Activar Pantalla Completa (ahora sí funcionará porque es un clic)
+            document.documentElement.requestFullscreen().catch(err => console.log("Fullscreen:", err));
+            
+            // 2. Reproducir un sonido breve para desbloquear el audio del navegador
+            playClickSound();
+
+            // 3. Desvanecer la pantalla de introducción
+            const intro = document.getElementById('intro-overlay');
+            intro.style.opacity = '0';
+            
+            // 4. Eliminarla después de la transición para mostrar el Inicio original
+            setTimeout(() => {
+                intro.style.display = 'none';
+                scheduleCreeper(); // Iniciar el creeper ahora que ya estamos dentro
+            }, 500);
+            // 5. Iniciar música de inicio
+            manageMusic('start');
+        }
+
+        // TEXTO DE LA CARTA FINAL
+        const fullLetterText = `¡Feliz cumpleaños, Ximenita! 🖤
+
+Hoy, 9 de diciembre de 2026, es tu día y quería hacer algo diferente para sacarte una sonrisa. Espero que hayas disfrutado este pequeño juego que preparé para ti.
+
+Quiero desearte un cumpleaños muy bonito, lleno de risas, momentos especiales y muchas cosas buenas. Que esta nueva etapa de tu vida venga acompañada de sueños cumplidos, tranquilidad y personas que sepan valorar lo increíble que eres.
+
+Gracias por las conversaciones, las risas y todos esos pequeños momentos que hacen que conocerte valga tanto la pena. Me alegra mucho tenerte en mi vida y poder compartir contigo, incluso en los días más normales.
+
+Nunca olvides lo mucho que vales. Espero que siempre encuentres motivos para sonreír y que, cuando las cosas no salgan como esperas, recuerdes que puedes contar conmigo.
+
+Disfruta muchísimo tu día, come pastel, pide un deseo y sigue siendo tú. Te quiero mucho, Ximenita, y espero que este detallito te haya hecho sonreír.
+
+¡Feliz cumpleaños! 🖤🎂
+
+Con cariño, Guarly.`;
+
+        let letterInterval;
+
+        function playClickSound() {
+            const click = document.getElementById('click-sound');
+            if (click) {
+                click.currentTime = 0;
+                click.play().catch(e => console.log(e));
+            }
+        }
+
+        function toggleTutorial() {
+            const modal = document.getElementById('tutorial-modal');
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+            } else {
+                modal.style.display = 'flex';
+            }
+        }
+
+        function startGame() {
+            manageMusic('none'); // Detener música de inicio (Michael) para el conteo
+
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-container').style.display = 'block';
+            document.getElementById('game-container').style.opacity = '1'; // Asegurar que sea visible
+            document.getElementById('game-container').style.transition = 'none'; // Quitar transición para empezar rápido
+            loveScore = 0;
+            updateProgress(0);
+            
+            basketX = window.innerWidth / 2; // Reiniciar posición
+            keys = { ArrowLeft: false, ArrowRight: false };
+            
+            // Inicialmente pausado hasta que termine el conteo
+            isGameRunning = false; 
+            isPaused = true; 
+            
+            document.getElementById('pause-overlay').style.display = 'none';
+            
+            // Asegurar que la pantalla final esté oculta
+            document.getElementById('final-screen').style.display = 'none';
+            document.getElementById('magic-door').style.opacity = '0'; // Reiniciar puerta
+
+            // Asegurar que inicie con la imagen normal
+            if(document.getElementById('basket-img')) document.getElementById('basket-img').src = 'Archivos Amor/gatito.png';
+            
+            // Movimiento de la canasta
+            document.addEventListener('mousemove', moveBasket);
+            document.addEventListener('touchmove', moveBasketTouch);
+            document.addEventListener('keydown', handleKeyDown);
+            document.addEventListener('keyup', handleKeyUp);
+
+            // Activar Pantalla Completa y Bloqueo de Mouse
+            document.documentElement.requestFullscreen().catch(err => console.log(err));
+            document.body.requestPointerLock();
+
+            // INICIAR CONTEO
+            runCountdown(() => {
+                isGameRunning = true;
+                isPaused = false;
+                
+                manageMusic('game'); // Iniciar música del juego
+
+                // Generar objetos
+                gameInterval = setInterval(createGameHeart, 800);
+                keyInterval = setInterval(createGameKey, 1500);
+                badItemInterval = setInterval(createBadItem, 2000);
+                gameLoop(); // Iniciar bucle
+            });
+        }
+
+        function stopGame(keepFullScreen) {
+            isGameRunning = false;
+            isPaused = false; // Resetear pausa al salir
+            clearInterval(gameInterval);
+            clearInterval(keyInterval);
+            clearInterval(badItemInterval);
+            cancelAnimationFrame(animationFrameId);
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+            // Limpiar corazones restantes
+            document.querySelectorAll('.game-heart').forEach(h => h.remove());
+            document.querySelectorAll('.game-key').forEach(k => k.remove());
+            document.querySelectorAll('.bad-item').forEach(b => b.remove());
+            document.removeEventListener('mousemove', moveBasket);
+            document.removeEventListener('touchmove', moveBasketTouch);
+            document.removeEventListener('keydown', handleKeyDown);
+            document.removeEventListener('keyup', handleKeyUp);
+
+            // Controlar la música al salir del juego
+            if (!keepFullScreen) {
+                manageMusic('start'); // Volver al menú principal
+            } else {
+                manageMusic('none'); // Silencio total si vamos a la secuencia final
+            }
+
+            // Salir de Pantalla Completa y liberar mouse
+            if (!keepFullScreen && document.fullscreenElement) {
+                document.exitFullscreen();
+            }
+            document.exitPointerLock();
+        }
+
+        function moveBasket(e) {
+            const basket = document.getElementById('basket');
+            
+            // Si el mouse está bloqueado (Modo Juego), usamos el movimiento relativo
+            if (document.pointerLockElement === document.body) {
+                basketX += e.movementX;
+                // Evitar que la canasta se salga de la pantalla
+                if (basketX < 0) basketX = 0;
+                if (basketX > window.innerWidth) basketX = window.innerWidth;
+                basket.style.left = basketX + 'px';
+            } else {
+                // Si no está bloqueado, usamos la posición normal
+                basketX = e.clientX;
+                basket.style.left = e.clientX + 'px';
+            }
+        }
+        
+        function moveBasketTouch(e) {
+            const basket = document.getElementById('basket');
+            basket.style.left = e.touches[0].clientX + 'px';
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === 'Escape') stopGame();
+            if (e.key === ' ' || e.code === 'Space') togglePause(); // Espacio para Pausar
+            if (e.key === 'm' || e.key === 'M') toggleMute(); // M para Silenciar
+            
+            if (isPaused) return; // Bloquear movimiento si está pausado
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keys[e.key] = true;
+        }
+
+        function handleKeyUp(e) {
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') keys[e.key] = false;
+        }
+
+        function gameLoop() {
+            if (!isGameRunning) return;
+
+            // Si está pausado, mantenemos el loop pero sin mover nada
+            if (isPaused) {
+                animationFrameId = requestAnimationFrame(gameLoop);
+                return;
+            }
+
+            const speed = 15; // Velocidad de movimiento con teclas
+            if (keys.ArrowLeft) basketX -= speed;
+            if (keys.ArrowRight) basketX += speed;
+
+            // Límites de la pantalla
+            if (basketX < 0) basketX = 0;
+            if (basketX > window.innerWidth) basketX = window.innerWidth;
+
+            const basket = document.getElementById('basket');
+            basket.style.left = basketX + 'px';
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function randomDarkHeart(heart) {
+            const shades = ['#000000', '#080808', '#101010', '#171717', '#202020'];
+            const shade = shades[Math.floor(Math.random() * shades.length)];
+            heart.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29 L4 17 C-5 7 8 -2 16 8 C24 -2 37 7 28 17 Z" fill="${shade}" stroke="#888890" stroke-width="0.8"/></svg>`;
+        }
+
+        function createGameHeart() {
+            if (!isGameRunning) return;
+            if (isPaused) return; // No crear si está pausado
+            const heart = document.createElement('div');
+            heart.classList.add('game-heart');
+            randomDarkHeart(heart);
+            heart.style.fontSize = (Math.random() * 12 + 26) + 'px';
+            heart.style.left = Math.random() * Math.max(0, window.innerWidth - 40) + 'px';
+            document.getElementById('game-container').appendChild(heart);
+
+            let pos = -50;
+            const speed = Math.random() * 2 + 1.5; // Velocidad más suave para atraparlos fácil
+
+            const fallInterval = setInterval(() => {
+                if (!isGameRunning) { clearInterval(fallInterval); return; }
+                if (isPaused) return; // Pausar caída
+                pos += speed;
+                heart.style.top = pos + 'px';
+
+                // Detectar colisión
+                const basketRect = document.getElementById('basket').getBoundingClientRect();
+                const itemRect = heart.getBoundingClientRect();
+
+                if (
+                    itemRect.bottom >= basketRect.top + 20 &&
+                    itemRect.right >= basketRect.left &&
+                    itemRect.left <= basketRect.right &&
+                    itemRect.top < basketRect.bottom
+                ) {
+                    loveScore += 1; // Corazones valen 1 punto
+                    updateProgress(loveScore);
+                    if (loveScore >= winningScore) endGameVictory();
+
+                    activateHappyCat(); // Cambiar imagen a gatito feliz
+                    showFloatingText(basketRect.left, basketRect.top); // Mostrar frase linda
+                    createParticles(basketRect.left + 30, basketRect.top); // Efecto visual
+                    heart.remove();
+                    clearInterval(fallInterval);
+                }
+
+                if (pos > window.innerHeight) {
+                    heart.remove();
+                    clearInterval(fallInterval);
+                }
+            }, 10);
+        }
+
+        function createGameKey() {
+            if (!isGameRunning) return;
+            if (isPaused) return; // No crear si está pausado
+            const key = document.createElement('div');
+            key.classList.add('game-key');
+            key.innerHTML = '🔑';
+            key.style.left = Math.random() * (window.innerWidth - 30) + 'px';
+            document.getElementById('game-container').appendChild(key);
+
+            let pos = -50;
+            const speed = Math.random() * 2 + 2.5; // Velocidad moderada, ya no caen tan rápido
+
+            const fallInterval = setInterval(() => {
+                if (!isGameRunning) { clearInterval(fallInterval); return; }
+                if (isPaused) return; // Pausar caída
+                pos += speed;
+                key.style.top = pos + 'px';
+
+                const basketRect = document.getElementById('basket').getBoundingClientRect();
+                const itemRect = key.getBoundingClientRect();
+
+                if (
+                    itemRect.bottom >= basketRect.top + 20 &&
+                    itemRect.right >= basketRect.left &&
+                    itemRect.left <= basketRect.right &&
+                    itemRect.top < basketRect.bottom
+                ) {
+                    loveScore += 2; // Llaves valen 2 puntos
+                    updateProgress(loveScore);
+                    activateHappyCat(); // Cambiar imagen a gatito feliz
+                    // Frases especiales para las llaves
+                    const keyTexts = ["Ximenita 🖤", "09/12/2026", "Feliz cumpleaños 🎂", "Pide un deseo ✨"];
+                    showFloatingText(basketRect.left, basketRect.top, keyTexts[Math.floor(Math.random() * keyTexts.length)]);
+                    createParticles(basketRect.left + 30, basketRect.top);
+                    key.remove();
+                    clearInterval(fallInterval);
+
+                    if (loveScore >= winningScore) endGameVictory();
+                }
+
+                if (pos > window.innerHeight) {
+                    key.remove();
+                    clearInterval(fallInterval);
+                }
+            }, 10);
+        }
+
+        function createBadItem() {
+            if (!isGameRunning) return;
+            if (isPaused) return;
+            
+            // Definir los tipos de ítems malos
+            const badItems = [
+                { img: 'Archivos Amor/-1.png', val: 1 },
+                { img: 'Archivos Amor/-2.png', val: 2 },
+                { img: 'Archivos Amor/-3.png', val: 3 }
+            ];
+            const choice = badItems[Math.floor(Math.random() * badItems.length)];
+
+            const item = document.createElement('img');
+            item.src = choice.img;
+            item.classList.add('bad-item');
+            item.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+            document.getElementById('game-container').appendChild(item);
+
+            let pos = -50;
+            const speed = Math.random() * 1.5 + 1; // Caen más lento
+
+            const fallInterval = setInterval(() => {
+                if (!isGameRunning) { clearInterval(fallInterval); return; }
+                if (isPaused) return;
+                pos += speed;
+                item.style.top = pos + 'px';
+
+                const basketRect = document.getElementById('basket').getBoundingClientRect();
+                const itemRect = item.getBoundingClientRect();
+
+                if (
+                    itemRect.bottom >= basketRect.top + 20 &&
+                    itemRect.right >= basketRect.left &&
+                    itemRect.left <= basketRect.right &&
+                    itemRect.top < basketRect.bottom
+                ) {
+                    // Restar puntos
+                    loveScore -= choice.val;
+                    if (loveScore < 0) loveScore = 0; // No bajar de 0
+                    updateProgress(loveScore);
+                    
+                    // Mostrar mensaje en rojo
+                    showFloatingText(basketRect.left, basketRect.top, "-" + choice.val, true);
+                    showDamageEffect(); // Efecto de daño rojo
+                    
+                    item.remove();
+                    clearInterval(fallInterval);
+                }
+
+                if (pos > window.innerHeight) {
+                    item.remove();
+                    clearInterval(fallInterval);
+                }
+            }, 10);
+        }
+
+        function showFloatingText(x, y, customText, isBad) {
+            const msg = document.createElement('div');
+            msg.classList.add('floating-msg');
+            
+            if (customText) {
+                msg.innerText = customText; // Texto personalizado (para llaves)
+                if (isBad) {
+                    msg.style.color = '#d50000'; // Rojo si es malo
+                }
+            } else {
+                msg.innerText = frases[Math.floor(Math.random() * frases.length)]; // Frase al azar (para corazones)
+            }
+            
+            msg.style.left = x + 'px';
+            msg.style.top = y - 20 + 'px'; // Un poco más arriba de la canasta
+            document.getElementById('game-container').appendChild(msg);
+            
+            // Se borra sola después de la animación (1s)
+            setTimeout(() => { msg.remove(); }, 1000);
+        }
+
+        function activateHappyCat() {
+            const img = document.getElementById('basket-img');
+            if (!img) return;
+            img.src = 'Archivos Amor/gatito2.png';
+            clearTimeout(catTimer);
+            catTimer = setTimeout(() => {
+                img.src = 'Archivos Amor/gatito.png';
+            }, 500); // Vuelve a la normalidad después de 0.5 segundos
+        }
+
+        function showDamageEffect() {
+            const overlay = document.getElementById('damage-overlay');
+            if (!overlay) return;
+            overlay.style.opacity = '1';
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+            }, 300); // Duración del flash rojo
+        }
+
+        function updateProgress(val) {
+            const percent = Math.min((val / winningScore) * 100, 100);
+            document.getElementById('progress-bar').style.width = percent + '%';
+            document.getElementById('key-text').innerText = `${Math.min(val, winningScore)}% de progreso`;
+        }
+
+        function createParticles(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+                
+                // Dirección aleatoria
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 50 + 20;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                p.style.transform = `translate(${tx}px, ${ty}px)`;
+                p.style.transition = 'transform 0.8s ease-out, opacity 0.8s ease-out';
+                
+                document.getElementById('game-container').appendChild(p);
+                
+                // Activar animación manual (pequeño hack para CSS transitions dinámicos)
+                requestAnimationFrame(() => {
+                    p.style.transform = `translate(${tx}px, ${ty}px) scale(0)`;
+                });
+
+                setTimeout(() => p.remove(), 800);
+            }
+        }
+
+        function endGameVictory() {
+            // 1. Detener la generación de nuevos objetos inmediatamente
+            clearInterval(gameInterval);
+            clearInterval(keyInterval);
+            clearInterval(badItemInterval);
+            isGameRunning = false; // Detener movimiento
+            
+            // 2. Hacer que el juego se desvanezca suavemente
+            const gameContainer = document.getElementById('game-container');
+            gameContainer.style.transition = "opacity 2s ease-in-out"; // Transición lenta de 2 segundos
+            gameContainer.style.opacity = "0"; // Se vuelve invisible
+
+            // 3. Esperar a que termine el desvanecimiento para mostrar el texto final
+            setTimeout(() => {
+                stopGame(true); // Limpiar todo pero MANTENER pantalla completa
+                document.getElementById('start-screen').style.display = 'none'; 
+                
+                // Mostrar pantalla negra final
+                const finalScreen = document.getElementById('final-screen');
+                finalScreen.style.display = 'flex';
+
+                // Reproducir sonido de escritura (Llegaste corazon)
+                const typingSound = document.getElementById('typing-sound');
+                if (typingSound) {
+                    typingSound.currentTime = 0;
+                    typingSound.play().catch(e => console.log("Error playing typing sound:", e));
+                }
+
+                // Iniciar efecto de máquina de escribir
+                typeWriter("Ya tienes la llave...", "line1", 100, () => {
+                    setTimeout(() => {
+                        // Agregamos callback para detener el sonido cuando termine de escribir
+                        typeWriter("de tu sorpresa 🗝️🖤", "line2", 100, () => {
+                            if (typingSound) {
+                                typingSound.pause();
+                                typingSound.currentTime = 0;
+                            }
+                        });
+                        
+                        // Iniciar animación de comer después de escribir todo
+                        setTimeout(startEatingAnimation, 5000); // Espera 5 segundos para que lea bien
+                    }, 500);
+                });
+            }, 2000); // Espera 2 segundos (lo mismo que dura la transición)
+        }
+
+        function typeWriter(text, elementId, speed, callback) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = ""; // Limpiar texto previo
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            type();
+        }
+
+        function startEatingAnimation() {
+            const cat = document.getElementById('eating-cat');
+            const line1 = document.getElementById('line1');
+            const line2 = document.getElementById('line2');
+            
+            // 1. Preparar el texto para ser comido (convertir letras en spans individuales)
+            // Esto evita que el texto salte al borrarse
+            prepareTextForEating(line1);
+            prepareTextForEating(line2);
+
+            // 2. Posicionar al gatito
+            cat.style.display = 'block';
+            // Centrar verticalmente respecto al texto
+            const rect1 = line1.getBoundingClientRect();
+            const rect2 = line2.getBoundingClientRect();
+            // Ponerlo a la altura media de las dos líneas
+            const midY = (rect1.top + rect2.bottom) / 2;
+            cat.style.top = (midY - 80) + 'px'; // Ajustado al nuevo tamaño (mitad de 160)
+            
+            let catX = -150; // Empieza fuera de la pantalla a la izquierda
+            const speed = 5; // Velocidad del gatito
+            let biteTimer = 0; // Para controlar la animación de la boca
+            let isMouthOpen = true;
+
+            // Iniciar sonido de comer
+            const eatingSound = document.getElementById('eating-sound');
+            if (eatingSound) {
+                eatingSound.volume = 0.6; // Volumen moderado
+                eatingSound.play().catch(e => console.log("Error al reproducir sonido de comer:", e));
+            }
+
+            function animateCat() {
+                catX += speed;
+                cat.style.left = catX + 'px';
+
+                // Animación de masticar (abrir y cerrar la boca)
+                biteTimer++;
+                if (biteTimer > 8) { // Cambia de imagen cada ~8 frames
+                    isMouthOpen = !isMouthOpen;
+                    cat.src = isMouthOpen ? 'Archivos Amor/comiendo2.png' : 'Archivos Amor/comiendo1.png';
+                    biteTimer = 0;
+                }
+
+                // Detectar qué letras "se come"
+                checkEating(line1, catX);
+                checkEating(line2, catX);
+
+                if (catX < window.innerWidth) {
+                    requestAnimationFrame(animateCat);
+                } else {
+                    cat.style.display = 'none'; // Se va al terminar
+                    // Detener sonido de comer
+                    if (eatingSound) {
+                        eatingSound.pause();
+                        eatingSound.currentTime = 0;
+                    }
+                    
+                    // --- NUEVO: SECUENCIA DE LA CARTA ---
+                    setTimeout(startLetterSequence, 2000); // Espera 2 segundos antes de volver
+                }
+            }
+            animateCat();
+        }
+
+        function startLetterSequence() {
+            const cat = document.getElementById('eating-cat');
+            
+            // Configurar inicio (viene desde la derecha)
+            cat.style.display = 'block';
+            cat.src = 'Archivos Amor/carta1.png'; // Caminando de regreso
+            
+            // Posición vertical centrada
+            cat.style.top = (window.innerHeight / 2 - 80) + 'px'; 
+            
+            let catX = window.innerWidth; // Empieza fuera a la derecha
+            cat.style.left = catX + 'px';
+            
+            const speed = 2; // Más lento que antes
+            const targetX = window.innerWidth / 2 - 80; // Centro de la pantalla
+
+            // Iniciar sonido de caminar
+            const walkingSound = document.getElementById('walking-sound');
+            if (walkingSound) {
+                walkingSound.currentTime = 0;
+                walkingSound.play().catch(e => console.log(e));
+            }
+
+            function walkBack() {
+                catX -= speed; // Mueve hacia la izquierda
+                cat.style.left = catX + 'px';
+
+                if (catX > targetX) {
+                    requestAnimationFrame(walkBack);
+                } else {
+                    // Detener sonido de caminar
+                    if (walkingSound) walkingSound.pause();
+                    // Llegó al centro
+                    performDropAnimation(catX, parseInt(cat.style.top));
+                }
+            }
+            walkBack();
+        }
+
+        function performDropAnimation(catX, catY) {
+            const cat = document.getElementById('eating-cat');
+            cat.src = 'Archivos Amor/carta2.png'; // Imagen soltando la carta
+
+            // Crear el elemento de la llave
+            const keyItem = document.createElement('div');
+            keyItem.id = 'final-key-item';
+            keyItem.innerHTML = '🔑'; 
+            // La llave empieza inactiva (espera a la puerta)
+            keyItem.style.cursor = 'default';
+            // Posicionarla en la "boca" (ajustado al centro del gato aprox)
+            keyItem.style.left = (catX + 40) + 'px'; 
+            keyItem.style.top = (catY + 60) + 'px';
+            document.body.appendChild(keyItem);
+
+            // Animación de caída/aparición
+            setTimeout(() => {
+                keyItem.style.fontSize = '80px'; // Crece
+                keyItem.style.top = (catY + 140) + 'px'; // Cae un poco
+
+                // Sonido de la llave al caer
+                const keyDropSound = document.getElementById('key-drop-sound');
+                if (keyDropSound) {
+                    keyDropSound.play().catch(e => console.log(e));
+                }
+            }, 100);
+
+            // Esperar un momento y luego irse
+            setTimeout(() => {
+                cat.src = 'Archivos Amor/carta3.png'; // Imagen de regreso
+                leaveScene(catX);
+            }, 2500); // Se queda 2.5s mostrando la llave
+        }
+
+        function leaveScene(currentX) {
+            const cat = document.getElementById('eating-cat');
+            let catX = currentX;
+            const speed = 3; 
+
+            // Iniciar sonido de caminar de nuevo
+            const walkingSound = document.getElementById('walking-sound');
+            if (walkingSound) {
+                walkingSound.currentTime = 0;
+                walkingSound.play().catch(e => console.log(e));
+            }
+
+            function walkAway() {
+                catX += speed; // Se regresa a la derecha (de donde vino)
+                cat.style.left = catX + 'px';
+
+                if (catX < window.innerWidth) {
+                    requestAnimationFrame(walkAway);
+                } else {
+                    cat.style.display = 'none';
+                    // Detener sonido de caminar
+                    if (walkingSound) walkingSound.pause();
+                    
+                    // --- NUEVO: APARECER PUERTA ---
+                    setTimeout(showDoor, 500);
+                }
+            }
+            walkAway();
+        }
+
+        function prepareTextForEating(element) {
+            const text = element.innerText;
+            element.innerHTML = '';
+            for (let char of text) {
+                const span = document.createElement('span');
+                span.innerText = char;
+                element.appendChild(span);
+            }
+        }
+
+        function checkEating(lineElement, catX) {
+            const spans = lineElement.getElementsByTagName('span');
+            const catMouthX = catX + 130; // Ajustado: La boca está a la derecha de la imagen más grande
+
+            for (let span of spans) {
+                if (span.style.opacity === '0') continue; // Ya comido
+                
+                const rect = span.getBoundingClientRect();
+                // Si la boca del gato pasa la letra, desaparece
+                if (catMouthX > rect.left) {
+                    span.style.opacity = '0';
+                }
+            }
+        }
+
+        function toggleMute() {
+            const music = document.getElementById('bg-music');
+            const icon = document.getElementById('mute-icon');
+            music.muted = !music.muted;
+            if (music.muted) {
+                icon.innerText = '🔇';
+            } else {
+                icon.innerText = '🔊';
+            }
+        }
+
+        function togglePause() {
+            if (!isGameRunning && document.getElementById('countdown-overlay').style.display === 'none') return;
+            
+            const overlay = document.getElementById('pause-overlay');
+            const music = document.getElementById('bg-music');
+            
+            if (!isPaused) {
+                // ACTIVAR PAUSA
+                isPaused = true;
+                overlay.style.display = 'block';
+                music.pause();
+            } else {
+                // DESACTIVAR PAUSA (Con conteo)
+                overlay.style.display = 'none';
+                
+                // Ejecutar conteo antes de reanudar
+                runCountdown(() => {
+                    isPaused = false;
+                    music.play();
+                });
+            }
+        }
+
+        // --- FUNCIÓN DE CONTEO REGRESIVO ---
+        function runCountdown(callback) {
+            const el = document.getElementById('countdown-overlay');
+            el.style.display = 'block';
+            
+            let count = 3;
+            
+            // Función interna para manejar cada número
+            function showNumber() {
+                // Reiniciar animación para que haga "pop" cada vez
+                el.style.animation = 'none';
+                el.offsetHeight; /* trigger reflow */
+                el.style.animation = 'popNumber 0.8s ease-out';
+
+                if (count > 0) {
+                    el.innerText = count;
+                    // Sonido opcional de beep si quieres agregarlo: playClickSound();
+                    count--;
+                    setTimeout(showNumber, 1000);
+                } else {
+                    el.innerText = "YA!";
+                    setTimeout(() => {
+                        el.style.display = 'none';
+                        if (callback) callback();
+                    }, 500);
+                }
+            }
+            
+            showNumber();
+        }
+
+        function showDoor() {
+            const door = document.getElementById('magic-door');
+            door.style.opacity = '1';
+            door.style.transform = 'translate(-50%, -50%) scale(1)'; // Efecto zoom suave
+
+            // Activar la llave cuando la puerta termine de aparecer
+            setTimeout(() => {
+                const key = document.getElementById('final-key-item');
+                if (key) {
+                    key.onclick = openMagicDoor;
+                    key.style.cursor = 'pointer';
+                    key.style.filter = "drop-shadow(0 0 15px gold)"; // Brillo para indicar que está lista
+                }
+            }, 2000); // Espera 2s (tiempo de transición de la puerta)
+        }
+
+        function openMagicDoor() {
+            // 1. Desaparecer la llave
+            const key = document.getElementById('final-key-item');
+            if (key) key.style.display = 'none';
+
+            // 2. Abrir la puerta (cambiar imagen)
+            const door = document.getElementById('magic-door');
+            
+            // TRUCO: Fijar la altura actual para que no se encoja
+            // Así la puerta abierta mantiene el mismo tamaño vertical que la cerrada
+            const currentHeight = door.clientHeight; 
+            door.style.height = currentHeight + 'px';
+            door.style.width = 'auto'; // Permitir que el ancho crezca natural (la puerta se abre)
+            
+            door.src = 'Archivos Amor/abierta.png';
+            
+            // 3. Ilusión de entrar por la puerta
+            setTimeout(enterTheDoor, 1000);
+        }
+
+        function enterTheDoor() {
+            // Zoom directo a la imagen de la puerta
+            const door = document.getElementById('magic-door');
+
+            door.style.transition = "transform 3s ease-in";
+            door.style.transform = "translate(-50%, -50%) scale(60)"; // Zoom justo al centro
+            door.style.transform = "translate(-30%, -50%) scale(60)"; // Enfocar el hueco de la puerta (izquierda)
+            
+            // 2. Transición final cuando la puerta ya cubrió la pantalla
+            setTimeout(() => {
+                // Ocultar pantalla negra y puerta
+                document.getElementById('final-screen').style.display = 'none';
+                
+                // Asegurar que el fondo azul limpio (div blue-world) sea visible
+                const blueWorld = document.getElementById('blue-world');
+                blueWorld.style.transition = 'none'; // Aparecer al instante (ya está cubierto por la puerta)
+                blueWorld.style.opacity = '1';
+
+                // Mostrar la carta
+                document.getElementById('final-letter-container').style.display = 'block';
+                
+                // Iniciar lluvia suave de corazones
+                startBackgroundHearts();
+            }, 2500); // Tiempo ajustado para cambiar justo cuando todo es azul
+        }
+
+        function openFinalLetter() {
+            playClickSound();
+
+            // Elementos
+            const envelope = document.getElementById('final-envelope');
+            const paper = document.getElementById('final-paper');
+
+            // Animación: El sobre se agranda y desaparece
+            envelope.style.transition = "transform 0.5s ease, opacity 0.5s ease";
+            envelope.style.transform = "scale(2)";
+            envelope.style.opacity = "0";
+
+            // Aparecer el papel después
+            setTimeout(() => {
+                envelope.style.display = 'none';
+                paper.style.display = 'block';
+                startLetterTyping(); // Iniciar animación de escritura
+            }, 500);
+
+            manageMusic('final'); // Reproducir la música de la carta
+        }
+
+        function startLetterTyping() {
+            const paper = document.getElementById('final-paper');
+            paper.innerHTML = '<div id="letter-content"></div><button id="skip-letter-btn" onclick="finishLetterNow()">Ver carta completa</button>';
+            
+            const contentDiv = document.getElementById('letter-content');
+            let i = 0;
+            const speed = 40; // Velocidad de escritura (ms por letra)
+
+            // Limpiar intervalo previo si existe
+            if (letterInterval) clearInterval(letterInterval);
+
+            letterInterval = setInterval(() => {
+                if (i < fullLetterText.length) {
+                    const char = fullLetterText.charAt(i);
+                    contentDiv.innerHTML += char;
+                    i++;
+                    
+                    // Auto-scroll hacia abajo para seguir la lectura
+                    paper.scrollTop = paper.scrollHeight;
+                } else {
+                    clearInterval(letterInterval);
+                    // Ocultar botón al terminar
+                    const btn = document.getElementById('skip-letter-btn');
+                    if(btn) btn.style.display = 'none';
+                    // Mostrar botón de reinicio
+                    document.getElementById('restart-btn').style.display = 'block';
+                    // Mostrar botón de silenciar
+                    document.getElementById('final-mute-btn').style.display = 'block';
+                }
+            }, speed);
+        }
+
+        function finishLetterNow() {
+            if (letterInterval) clearInterval(letterInterval);
+            
+            const contentDiv = document.getElementById('letter-content');
+            if(contentDiv) {
+                contentDiv.innerHTML = fullLetterText;
+            }
+            
+            const btn = document.getElementById('skip-letter-btn');
+            if(btn) btn.style.display = 'none';
+            
+            // Mostrar botón de reinicio
+            document.getElementById('restart-btn').style.display = 'block';
+            // Mostrar botón de silenciar
+            document.getElementById('final-mute-btn').style.display = 'block';
+            
+            // Scroll al inicio para que pueda leer desde arriba
+            const paper = document.getElementById('final-paper');
+            paper.scrollTop = 0;
+        }
+
+        function returnToStart() {
+            playClickSound();
+            
+            // Ocultar carta y mundo azul
+            document.getElementById('final-letter-container').style.display = 'none';
+            document.getElementById('blue-world').style.opacity = '0';
+            document.getElementById('restart-btn').style.display = 'none';
+            document.getElementById('final-mute-btn').style.display = 'none';
+            
+            // Restaurar pantalla de inicio
+            document.getElementById('start-screen').style.display = 'flex';
+            
+            manageMusic('start'); // Volver a la música del inicio
+
+            // Detener corazones de fondo
+            stopBackgroundHearts();
+
+            // --- REINICIAR TODO EL ESTADO (CORRECCIÓN) ---
+            const door = document.getElementById('magic-door');
+            door.style.opacity = '0';
+            door.src = 'Archivos Amor/cerrada.png'; // Volver a imagen cerrada
+            door.style.transform = 'translate(-50%, -50%) scale(0.8)'; // Resetear zoom
+            door.style.width = '220px'; // Resetear ancho
+            door.style.height = ''; // Resetear altura forzada
+            door.style.transition = ''; // Resetear transiciones
+
+            // Resetear la carta y el sobre
+            const envelope = document.getElementById('final-envelope');
+            const paper = document.getElementById('final-paper');
+            envelope.style.display = 'block';
+            envelope.style.opacity = '1';
+            envelope.style.transform = 'scale(1)';
+            paper.style.display = 'none';
+            paper.scrollTop = 0; // Subir scroll al inicio
+
+            // Eliminar la llave si quedó por ahí
+            const key = document.getElementById('final-key-item');
+            if(key) key.remove();
+            
+            // Ocultar elementos finales por seguridad
+            document.getElementById('final-screen').style.display = 'none';
+            document.getElementById('eating-cat').style.display = 'none';
+        }
+
+        // --- LOGICA DEL CREEPER ---
+        function scheduleCreeper() {
+            // Aleatorio entre 8 y 15 segundos
+            const time = Math.random() * 7000 + 8000;
+            setTimeout(showCreeper, time);
+        }
+
+        function showCreeper() {
+            // Mostrar SOLO si estamos en el final (cuando la carta es visible)
+            if (document.getElementById('final-letter-container').style.display !== 'block') {
+                scheduleCreeper();
+                return;
+            }
+
+            const creeper = document.getElementById('creeper-peek');
+            if (!creeper) return;
+
+            // Resetear
+            creeper.style.display = 'block';
+            creeper.style.transition = 'none';
+            creeper.style.transform = 'none';
+            creeper.style.top = ''; creeper.style.bottom = ''; 
+            creeper.style.left = ''; creeper.style.right = '';
+
+            const side = Math.floor(Math.random() * 4); // 0:Arriba, 1:Der, 2:Abajo, 3:Izq
+            const size = 150;
+            creeper.style.width = size + 'px';
+            const peek = 90; // Cuánto se asoma
+
+            // Posición inicial y Rotación (Pies siempre al borde)
+            switch(side) {
+                case 0: // Arriba
+                    creeper.style.top = (-size) + 'px'; 
+                    creeper.style.left = Math.random() * (window.innerWidth - size) + 'px';
+                    creeper.style.transform = 'rotate(180deg)';
+                    break;
+                case 1: // Derecha
+                    creeper.style.right = (-size) + 'px';
+                    creeper.style.top = Math.random() * (window.innerHeight - size) + 'px';
+                    creeper.style.transform = 'rotate(-90deg)';
+                    break;
+                case 2: // Abajo
+                    creeper.style.bottom = (-size) + 'px';
+                    creeper.style.left = Math.random() * (window.innerWidth - size) + 'px';
+                    creeper.style.transform = 'rotate(0deg)';
+                    break;
+                case 3: // Izquierda
+                    creeper.style.left = (-size) + 'px';
+                    creeper.style.top = Math.random() * (window.innerHeight - size) + 'px';
+                    creeper.style.transform = 'rotate(90deg)';
+                    break;
+            }
+
+            // Forzar reflow para que la posición inicial se aplique antes de la transición
+            void creeper.offsetWidth;
+
+            // Animación: Asomarse (translateY negativo mueve hacia "adentro" en eje local rotado)
+            creeper.style.transition = 'transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            
+            // Aplicamos la traslación sobre la rotación base
+            // NOTA: Al rotar, los ejes cambian. Usamos lógica unificada.
+            switch(side) {
+                case 0: creeper.style.transform = `rotate(180deg) translateY(-${peek}px)`; break;
+                case 1: creeper.style.transform = `rotate(-90deg) translateY(-${peek}px)`; break;
+                case 2: creeper.style.transform = `rotate(0deg) translateY(-${peek}px)`; break;
+                case 3: creeper.style.transform = `rotate(90deg) translateY(-${peek}px)`; break;
+            }
+
+            // Esconderse después de 2 segundos
+            setTimeout(() => {
+                creeper.style.transition = 'transform 0.5s ease-in';
+                // Volver a solo rotación (sin traslación)
+                switch(side) {
+                    case 0: creeper.style.transform = `rotate(180deg)`; break;
+                    case 1: creeper.style.transform = `rotate(-90deg)`; break;
+                    case 2: creeper.style.transform = `rotate(0deg)`; break;
+                    case 3: creeper.style.transform = `rotate(90deg)`; break;
+                }
+                
+                setTimeout(() => {
+                    creeper.style.display = 'none';
+                    scheduleCreeper();
+                }, 500);
+            }, 2000); 
+        }
+
+        // --- FUNCIÓN PARA SALTAR AL FINAL ---
+        function debugJumpToFinal() {
+            manageMusic('none'); // Detener música del menú (Michael) inmediatamente
+
+            // Poner en pantalla completa
+            document.documentElement.requestFullscreen().catch(err => console.log(err));
+
+            // Ocultar pantallas previas
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-container').style.display = 'none';
+            document.getElementById('tutorial-modal').style.display = 'none';
+            
+            // Mostrar pantalla final
+            const finalScreen = document.getElementById('final-screen');
+            finalScreen.style.display = 'flex';
+
+            // Sonido de escritura
+            const typingSound = document.getElementById('typing-sound');
+            if (typingSound) {
+                typingSound.currentTime = 0;
+                typingSound.play().catch(e => console.log(e));
+            }
+
+            // Iniciar secuencia de texto
+            typeWriter("Ya tienes la llave...", "line1", 100, () => {
+                setTimeout(() => {
+                    typeWriter("de tu sorpresa 🗝️🖤", "line2", 100, () => {
+                        if (typingSound) typingSound.pause();
+                    });
+                    setTimeout(startEatingAnimation, 5000); 
+                }, 500);
+            });
+        }
+
+        // --- FUNCIÓN SILENCIAR CARTA FINAL ---
+        function toggleFinalMute() {
+            const music1 = document.getElementById('final-music');
+            const music2 = document.getElementById('dedicada-music');
+            const btn = document.getElementById('final-mute-btn');
+            
+            let isMuted = false;
+            if (music1) {
+                isMuted = !music1.muted;
+                music1.muted = isMuted;
+            }
+            if (music2) music2.muted = isMuted; // Silenciar también la segunda
+            
+            if (btn) btn.innerText = isMuted ? '🔇' : '🔊';
+        }
+
+        // --- FUNCIÓN CREEPER MAREADO ---
+        function makeCreeperDizzy() {
+            const creeper = document.getElementById('creeper-peek');
+            if (!creeper || creeper.style.display === 'none') return;
+            
+            playClickSound(); // Sonido al tocarlo
+            
+            const emoji = document.createElement('div');
+            emoji.innerText = "💢"; // Cara mareada
+            emoji.className = 'dizzy-emoji';
+            
+            // Posicionar justo en el centro del creeper
+            const rect = creeper.getBoundingClientRect();
+            emoji.style.left = (rect.left + rect.width / 2) + 'px';
+            emoji.style.top = (rect.top + rect.height / 2 - 50) + 'px'; // Ajustado para que salga en la cabeza
+            
+            document.body.appendChild(emoji);
+            
+            // Eliminar emoji después de la animación
+            setTimeout(() => { emoji.remove(); }, 1000);
+        }
+
+        // --- FUNCIÓN CORAZONES DE FONDO ---
+        function startBackgroundHearts() {
+            if (backgroundHeartInterval) clearInterval(backgroundHeartInterval);
+            backgroundHeartInterval = setInterval(createBackgroundHeart, 1000); // Uno cada segundo (pocos)
+        }
+
+        function stopBackgroundHearts() {
+            clearInterval(backgroundHeartInterval);
+            document.querySelectorAll('.background-heart').forEach(h => h.remove());
+        }
+
+        function createBackgroundHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('background-heart');
+            randomDarkHeart(heart);
+            heart.style.fontSize = (Math.random() * 28 + 18) + 'px';
+            heart.style.left = Math.random() * 100 + 'vw'; // Posición horizontal aleatoria
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's'; // Entre 3 y 6 segundos de caída
+            document.body.appendChild(heart);
+            
+            // Limpieza automática cuando termina de caer
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+
+        // --- FUNCIÓN ESTELA MÁGICA (La idea bonita) ---
+        function createMagicTrail(e) {
+            // Solo crear estrellas de vez en cuando para no saturar
+            if (Math.random() > 0.2) return;
+
+            const star = document.createElement('div');
+            star.classList.add('magic-star');
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 8 + 4; 
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            
+            // Posición exacta del mouse
+            star.style.left = e.clientX + 'px';
+            star.style.top = e.clientY + 'px';
+            
+            // Colores bonitos (Rosa, Blanco, Dorado)
+            const colors = ['#777784', '#ffffff', '#ffd700', '#80d8ff'];
+            star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(star);
+            
+            // Borrar después de la animación
+            setTimeout(() => { star.remove(); }, 800);
+        }
+    </script>
+</body>
+</html>
