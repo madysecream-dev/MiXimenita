@@ -381,7 +381,7 @@
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background-image: url('Archivos Amor/azul.png');
+            background-image: url('azul.png');
             background-size: cover;
             background-position: center;
             opacity: 0;
@@ -610,7 +610,7 @@
             <div class="key-text" id="key-text"></div>
         </div>
         <div id="basket">
-            <img src="Archivos Amor/gatito.png" id="basket-img" alt="Gatito">
+            <img src="gatito.png" id="basket-img" alt="Gatito">
             <div id="damage-overlay"></div>
         </div>
         <button class="close-btn" onclick="stopGame()" style="color: #e4e4ec;">&times;</button>
@@ -624,8 +624,8 @@
     <div id="final-screen">
         <div id="line1" class="pixel-text"></div>
         <div id="line2" class="pixel-text"></div>
-        <img src="Archivos Amor/comiendo2.png" id="eating-cat" alt="Gatito Comiendo">
-        <img src="Archivos Amor/cerrada.png" id="magic-door" alt="Puerta Mágica">
+        <img src="comiendo2.png" id="eating-cat" alt="Gatito Comiendo">
+        <img src="cerrada.png" id="magic-door" alt="Puerta Mágica">
     </div>
 
     <!-- 4. Mundo Final (Imagen Azul) -->
@@ -640,7 +640,7 @@
     </div>
     
     <!-- Creeper Image -->
-    <img id="creeper-peek" src="Archivos Amor/creeper.png" alt="creeper" onclick="makeCreeperDizzy()">
+    <img id="creeper-peek" src="creeper.png" alt="creeper" onclick="makeCreeperDizzy()">
     
     <!-- Botón fuera del contenedor de la carta para que se quede fijo en la esquina -->
     <button id="final-mute-btn" onclick="toggleFinalMute()">🔊</button>
@@ -665,47 +665,47 @@
 
     <!-- Sonido del gatito comiendo -->
     <audio id="eating-sound" loop>
-        <source src="Archivos Amor/comiendo3.mp3" type="audio/mpeg">
+        <source src="comiendo3.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Música de fondo -->
     <audio id="bg-music" loop>
-        <source src="Archivos Amor/Gamemusic.mp3" type="audio/mpeg">
+        <source src="Gamemusic.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Sonido mientras se escribe el texto final -->
     <audio id="typing-sound">
-        <source src="Archivos Amor/Llegaste corazon.mp3" type="audio/mpeg">
+        <source src="Llegaste corazón.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Sonido del gatito caminando -->
     <audio id="walking-sound" loop>
-        <source src="Archivos Amor/caminando.mp3" type="audio/mpeg">
+        <source src="caminando.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Sonido de la llave final -->
     <audio id="key-drop-sound">
-        <source src="Archivos Amor/Llave.mp3" type="audio/mpeg">
+        <source src="Llave.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Musica del mundo final -->
     <audio id="final-music">
-        <source src="Archivos Amor/mimusica.m4a" type="audio/mp4">
+        <source src="mimusica.m4a" type="audio/mp4">
     </audio>
 
     <!-- Segunda canción final (Dedicada) -->
     <audio id="dedicada-music" loop>
-        <source src="Archivos Amor/dedicada.mp3" type="audio/mpeg">
+        <source src="dedicada.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Sonido de click -->
     <audio id="click-sound">
-        <source src="Archivos Amor/click.mp3" type="audio/mpeg">
+        <source src="click.mp3" type="audio/mpeg">
     </audio>
 
     <!-- Música de Inicio (Michael) - Regresa gracias a la intro segura -->
     <audio id="start-music" loop>
-        <source src="Archivos Amor/Michael.mp3" type="audio/mpeg">
+        <source src="Michael.mp3" type="audio/mpeg">
     </audio>
 
     <script>
@@ -867,7 +867,7 @@ Con cariño, Guarly.`;
             document.getElementById('magic-door').style.opacity = '0'; // Reiniciar puerta
 
             // Asegurar que inicie con la imagen normal
-            if(document.getElementById('basket-img')) document.getElementById('basket-img').src = 'Archivos Amor/gatito.png';
+            if(document.getElementById('basket-img')) document.getElementById('basket-img').src = 'gatito.png';
             
             // Movimiento de la canasta
             document.addEventListener('mousemove', moveBasket);
@@ -1091,9 +1091,9 @@ Con cariño, Guarly.`;
             
             // Definir los tipos de ítems malos
             const badItems = [
-                { img: 'Archivos Amor/-1.png', val: 1 },
-                { img: 'Archivos Amor/-2.png', val: 2 },
-                { img: 'Archivos Amor/-3.png', val: 3 }
+                { img: '-1.png', val: 1 },
+                { img: '-2.png', val: 2 },
+                { img: '-3.png', val: 3 }
             ];
             const choice = badItems[Math.floor(Math.random() * badItems.length)];
 
@@ -1165,10 +1165,10 @@ Con cariño, Guarly.`;
         function activateHappyCat() {
             const img = document.getElementById('basket-img');
             if (!img) return;
-            img.src = 'Archivos Amor/gatito2.png';
+            img.src = 'gatito2.png';
             clearTimeout(catTimer);
             catTimer = setTimeout(() => {
-                img.src = 'Archivos Amor/gatito.png';
+                img.src = 'gatito.png';
             }, 500); // Vuelve a la normalidad después de 0.5 segundos
         }
 
@@ -1316,7 +1316,7 @@ Con cariño, Guarly.`;
                 biteTimer++;
                 if (biteTimer > 8) { // Cambia de imagen cada ~8 frames
                     isMouthOpen = !isMouthOpen;
-                    cat.src = isMouthOpen ? 'Archivos Amor/comiendo2.png' : 'Archivos Amor/comiendo1.png';
+                    cat.src = isMouthOpen ? 'comiendo2.png' : 'comiendo1.png';
                     biteTimer = 0;
                 }
 
@@ -1346,7 +1346,7 @@ Con cariño, Guarly.`;
             
             // Configurar inicio (viene desde la derecha)
             cat.style.display = 'block';
-            cat.src = 'Archivos Amor/carta1.png'; // Caminando de regreso
+            cat.src = 'carta1.png'; // Caminando de regreso
             
             // Posición vertical centrada
             cat.style.top = (window.innerHeight / 2 - 80) + 'px'; 
@@ -1382,7 +1382,7 @@ Con cariño, Guarly.`;
 
         function performDropAnimation(catX, catY) {
             const cat = document.getElementById('eating-cat');
-            cat.src = 'Archivos Amor/carta2.png'; // Imagen soltando la carta
+            cat.src = 'carta2.png'; // Imagen soltando la carta
 
             // Crear el elemento de la llave
             const keyItem = document.createElement('div');
@@ -1409,7 +1409,7 @@ Con cariño, Guarly.`;
 
             // Esperar un momento y luego irse
             setTimeout(() => {
-                cat.src = 'Archivos Amor/carta3.png'; // Imagen de regreso
+                cat.src = 'carta3.png'; // Imagen de regreso
                 leaveScene(catX);
             }, 2500); // Se queda 2.5s mostrando la llave
         }
@@ -1564,7 +1564,7 @@ Con cariño, Guarly.`;
             door.style.height = currentHeight + 'px';
             door.style.width = 'auto'; // Permitir que el ancho crezca natural (la puerta se abre)
             
-            door.src = 'Archivos Amor/abierta.png';
+            door.src = 'abierta.png';
             
             // 3. Ilusión de entrar por la puerta
             setTimeout(enterTheDoor, 1000);
@@ -1691,7 +1691,7 @@ Con cariño, Guarly.`;
             // --- REINICIAR TODO EL ESTADO (CORRECCIÓN) ---
             const door = document.getElementById('magic-door');
             door.style.opacity = '0';
-            door.src = 'Archivos Amor/cerrada.png'; // Volver a imagen cerrada
+            door.src = 'cerrada.png'; // Volver a imagen cerrada
             door.style.transform = 'translate(-50%, -50%) scale(0.8)'; // Resetear zoom
             door.style.width = '220px'; // Resetear ancho
             door.style.height = ''; // Resetear altura forzada
